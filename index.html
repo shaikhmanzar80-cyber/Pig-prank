@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>18+ Content Loading...</title>
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      color: white;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    #loading {
+      text-align: center;
+    }
+
+    #progressBar {
+      width: 300px;
+      height: 20px;
+      border: 1px solid white;
+      margin-top: 20px;
+    }
+
+    #progress {
+      height: 100%;
+      width: 0%;
+      background: lime;
+    }
+
+    #content {
+      display: none;
+      text-align: center;
+    }
+
+    img {
+      max-width: 90%;
+      border-radius: 15px;
+    }
+  </style>
+</head>
+<body>
+
+<div id="loading">
+  <h1>🔞 Loading Adult Content...</h1>
+  <p>Please wait...</p>
+  <div id="progressBar">
+    <div id="progress"></div>
+  </div>
+</div>
+
+<div id="content">
+  <h1>😂 Got You!</h1>
+  <img src="https://media.giphy.com/media/l0HlBO7eyXzSZkJri/giphy.gif" alt="Dancing Pig">
+</div>
+
+<script>
+  let progress = 0;
+  let bar = document.getElementById("progress");
+
+  let interval = setInterval(() => {
+    progress += Math.random() * 10;
+    bar.style.width = progress + "%";
+
+    if (progress >= 100) {
+      clearInterval(interval);
+
+      document.getElementById("loading").style.display = "none";
+      document.getElementById("content").style.display = "block";
+
+      // Play sound
+      let audio = new Audio("https://www.myinstants.com/media/sounds/trollolol-song.mp3");
+      audio.play().catch(() => {});
+    }
+  }, 200);
+</script>
+
+</body>
+</html>
